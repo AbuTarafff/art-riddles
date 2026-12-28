@@ -16,6 +16,7 @@
       --team-b: #f97316;
       --ok: #22c55e;
       --warn: #ff3b5c;
+      --kick: #53fc18;
       --border: rgba(255, 255, 255, 0.12);
     }
 
@@ -85,6 +86,25 @@
       to { transform: scale(1.05); }
     }
 
+    /* بانر الفائز من شات كيك */
+    .winner-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 22px;
+      border-radius: 16px;
+      border: 2px solid var(--accent-gold);
+      background: linear-gradient(135deg, rgba(245, 197, 66, 0.2), rgba(24, 24, 34, 0.96));
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .winner-banner.show { display: block; animation: pop 0.25s ease; }
+    @keyframes pop {
+      from { transform: scale(0.96); opacity: 0.6; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .winner-title { font-size: 1.45rem; font-weight: 900; color: var(--accent-gold); }
+    .winner-sub { margin-top: 4px; font-size: 0.95rem; color: var(--text-main); }
+
     .card {
       margin-top: 16px;
       padding: 22px;
@@ -109,6 +129,13 @@
       border-color: rgba(245, 197, 66, 0.45);
       background: rgba(245, 197, 66, 0.1);
       font-weight: 700;
+    }
+
+    .badge.kick-on {
+      color: #0b1f04;
+      background: var(--kick);
+      border-color: var(--kick);
+      font-weight: 800;
     }
 
     .riddle-title { margin: 4px 0 8px; font-size: 1.55rem; }
@@ -198,6 +225,38 @@
       font-family: inherit;
     }
 
+    .kick-box {
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(83, 252, 24, 0.3);
+    }
+    .kick-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--kick);
+      margin-bottom: 10px;
+    }
+    .kick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .kick-row input {
+      flex: 1 1 180px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
     .controls-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -218,6 +277,7 @@
     button:hover { filter: brightness(1.08); }
     .btn-gold { background: var(--accent-gold); color: #1b1400; border: none; }
     .btn-ok { background: var(--ok); color: #06210f; border: none; }
+    .btn-kick { background: var(--kick); color: #091d03; border: none; }
     .btn-warn { background: var(--warn); color: #fff; border: none; }
     .btn-a { background: var(--team-a); color: #071926; border: none; }
     .btn-b { background: var(--team-b); color: #240d02; border: none; }
@@ -275,11 +335,17 @@
       </div>
     </header>
 
+    <div class="winner-banner" id="winnerBanner">
+      <div class="winner-title" id="winnerTitle"></div>
+      <div class="winner-sub" id="winnerSub"></div>
+    </div>
+
     <section class="card">
       <div class="meta-row">
         <span class="badge" id="riddleMeta">فزورة 1</span>
         <span class="badge gold" id="riddleCat">منوع</span>
         <span class="badge" id="hintCount">التلميحات: 0/3</span>
+        <span class="badge" id="kickStatusBadge">شات Kick: غير متصل</span>
       </div>
 
       <h2 class="riddle-title" id="riddleTitle"></h2>
@@ -295,6 +361,23 @@
     </section>
 
     <section class="card" id="controlPanel">
+      <!-- قسم ربط شات Kick تلقائياً -->
+      <div class="kick-box">
+        <div class="kick-title">
+          <span>ربط شات Kick (تلقائي عبر WebSocket)</span>
+          <span id="kickLastMsg" style="color:var(--text-muted);font-size:0.8rem;">بانتظار الرسائل...</span>
+        </div>
+        <div class="kick-row">
+          <input id="wsUrlInput" type="text" placeholder="ws://127.0.0.1:8080 أو wss://..." />
+          <button class="btn-kick" id="wsBtn" onclick="toggleWebSocket()">اتصال</button>
+        </div>
+        <div class="kick-row">
+          <input id="testUserInput" type="text" placeholder="اسم متابع للتجربة" value="متابع_كيك" />
+          <input id="testMsgInput" type="text" placeholder="اكتب رسالة الشات للتجربة (مثال: !ج الظلال)" />
+          <button onclick="simulateKickMessage()">اختبار الرسالة</button>
+        </div>
+      </div>
+
       <div class="picker">
         <select id="riddleSelect" onchange="goToRiddle(this.value)"></select>
         <button onclick="openEditModal()">تعديل</button>
@@ -398,8 +481,9 @@
           "نختفي تماماً عند اشتداد الضوء.",
           "ترافقك في كل خطوة حتى في الظلام."
         ],
-        answer: "الظلال (الظل)",
-        note: "كلما زادت مصادر الضوء وتعددت تداخل الظلال، أو الفكرة المجازية في اللغز."
+        answer: "الظلال",
+        accept: ["ظل", "الظل", "ظلال", "الظلال"],
+        note: "كلما زادت مصادر الضوء وتعددت تداخل الظلال."
       },
       {
         title: "الكلمة المقلوبة",
@@ -407,10 +491,11 @@
         question: "ما الكلمة العربية التي تُقرأ من اليمين إلى اليسار ومن اليسار إلى اليمين بنفس الشكل والمعنى؟",
         hints: [
           "تتكون من ثلاثة أحرف.",
-          "مرتبطة بالماء أو السفر.",
-          "تسمعها كثيراً في الرحلات البحرية."
+          "مرتبطة بالطعام أو الفاكهة.",
+          "مثالها الأشهر فاكهة صغيرة."
         ],
-        answer: "توت / توت (أو: خوخ / نوون في بعض الاستخدامات — الأشهر: توت)",
+        answer: "توت",
+        accept: ["توت", "خوخ", "ليبي", "سلس"],
         note: "من ألعاب التناظر اللفظي السريعة في الشات."
       },
       {
@@ -419,11 +504,12 @@
         question: "معك 30 وأردت أن تقسمها على نصف، ثم تضيف 10. كم الناتج النهائي؟",
         hints: [
           "انتبه لصياغة السؤال وليس للقاعدة المعتادة.",
-          "نصف 30 يساوي 15.",
-          "اجمع 15 مع 10."
+          "القسمة على نصف (0.5) تعني الضرب في 2.",
+          "60 + 10 = ؟"
         ],
-        answer: "25",
-        note: "فخ كلاسيكي يحب يغلط فيه الشات."
+        answer: "70",
+        accept: ["70", "سبعين", "٧٠"],
+        note: "30 ÷ 0.5 = 60، ثم + 10 = 70."
       },
       {
         title: "الباب بلا قفل",
@@ -435,6 +521,7 @@
           "يدخل في الثقب ثم يلف."
         ],
         answer: "المفتاح",
+        accept: ["مفتاح", "المفتاح"],
         note: "من الفوازير السريعة لفتح جو البث."
       }
     ];
@@ -468,6 +555,8 @@
     let sec = saved?.sec ?? 30;
     let editIdx = null;
     let timerId = null;
+    let ws = null;
+    let roundSolved = false;
 
     function persistRiddles() {
       localStorage.setItem(RIDDLES_KEY, JSON.stringify(riddles));
@@ -495,6 +584,130 @@
         osc.stop(ctx.currentTime + dur + 0.05);
       } catch (_) {}
     }
+
+    /* تنظيف النص العربي للمطابقة الدقيقة */
+    function normalizeArabic(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/^!ج\s*/i, "")
+        .replace(/^!answer\s*/i, "")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[^\u0600-\u06FFa-z0-9\s]/gi, "")
+        .replace(/^ال(?=\S{2,})/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function handleIncomingChat(user, text, team) {
+      if (!text) return;
+      const lastEl = document.getElementById("kickLastMsg");
+      if (lastEl) lastEl.textContent = `${user}: ${text}`;
+
+      if (roundSolved) return;
+      const current = riddles[idx];
+      if (!current) return;
+
+      const userNorm = normalizeArabic(text);
+      const candidates = [current.answer, ...(Array.isArray(current.accept) ? current.accept : [])]
+        .map(normalizeArabic)
+        .filter(Boolean);
+
+      const isMatch = candidates.some(c => userNorm === c || userNorm.includes(c));
+      if (!isMatch) return;
+
+      roundSolved = true;
+      answerShown = true;
+      stopTimer();
+
+      if (team === "a" || team === "أ") scoreA++;
+      if (team === "b" || team === "ب") scoreB++;
+
+      const banner = document.getElementById("winnerBanner");
+      document.getElementById("winnerTitle").textContent = `إجابة صحيحة: ${user}`;
+      document.getElementById("winnerSub").textContent = `كتب «${text}» — الجواب الرسمي: ${current.answer}`;
+      banner.classList.add("show");
+
+      playTone(392, 784, 0.32, "triangle", 0.3);
+      persistSession();
+      render();
+    }
+
+    function simulateKickMessage() {
+      const user = document.getElementById("testUserInput").value.trim() || "متابع_كيك";
+      const text = document.getElementById("testMsgInput").value.trim();
+      handleIncomingChat(user, text);
+    }
+
+    function toggleWebSocket() {
+      const urlInput = document.getElementById("wsUrlInput");
+      const btn = document.getElementById("wsBtn");
+      const badge = document.getElementById("kickStatusBadge");
+
+      if (ws) {
+        ws.close();
+        ws = null;
+        btn.textContent = "اتصال";
+        badge.textContent = "شات Kick: غير متصل";
+        badge.classList.remove("kick-on");
+        return;
+      }
+
+      const url = urlInput.value.trim();
+      if (!url) {
+        alert("اكتب رابط WebSocket أولاً (مثال: ws://127.0.0.1:8080)");
+        return;
+      }
+
+      try {
+        ws = new WebSocket(url);
+        badge.textContent = "شات Kick: جاري الاتصال...";
+
+        ws.onopen = () => {
+          btn.textContent = "قطع الاتصال";
+          badge.textContent = "شات Kick: متصل";
+          badge.classList.add("kick-on");
+        };
+
+        ws.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            const user = data.user || data.username || data.sender || "متابع";
+            const text = data.text || data.message || data.answer || "";
+            const team = data.team || "";
+            handleIncomingChat(user, text, team);
+          } catch (_) {
+            handleIncomingChat("Kick", event.data);
+          }
+        };
+
+        ws.onerror = () => {
+          badge.textContent = "شات Kick: خطأ بالاتصال";
+          badge.classList.remove("kick-on");
+        };
+
+        ws.onclose = () => {
+          ws = null;
+          btn.textContent = "اتصال";
+          badge.textContent = "شات Kick: غير متصل";
+          badge.classList.remove("kick-on");
+        };
+      } catch (e) {
+        alert("تعذر فتح الاتصال — تأكد من صيغة الرابط.");
+      }
+    }
+
+    /* دعم postMessage للتكامل من نوافذ/أدوات أخرى */
+    window.addEventListener("message", (event) => {
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "kick_chat" || data.answer || data.message) {
+        handleIncomingChat(data.user || "Kick", data.text || data.message || data.answer, data.team);
+      }
+    });
 
     function addScore(team, pts) {
       if (team === "a") scoreA += pts;
@@ -566,6 +779,8 @@
       sec = 30;
       revealedHints = 0;
       answerShown = false;
+      roundSolved = false;
+      document.getElementById("winnerBanner").classList.remove("show");
       document.getElementById("timerBox").textContent = sec;
       persistSession();
       render();
