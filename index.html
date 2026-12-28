@@ -13,7 +13,6 @@
       --text-main: #e6edf3;
       --text-muted: #8b949e;
       --border: #30363d;
-      --border-subtle: rgba(240, 246, 252, 0.1);
       --gold: #f5c542;
       --gold-soft: rgba(245, 197, 66, 0.14);
       --team-a: #58a6ff;
@@ -35,7 +34,110 @@
     }
 
     .wrap { max-width: 1080px; margin: 0 auto; }
+    .screen { display: none; }
+    .screen.active { display: block; }
 
+    /* شاشة 1: البداية */
+    .splash-card {
+      margin: 42px auto;
+      max-width: 640px;
+      padding: 36px 28px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .splash-logo {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid rgba(245, 197, 66, 0.75);
+      background: var(--bg-inset);
+      margin: 0 auto 16px;
+      display: block;
+    }
+
+    .splash-title { margin: 0; font-size: 2.1rem; color: var(--gold); }
+    .splash-sub { margin: 8px 0 28px; color: var(--text-muted); font-size: 1rem; }
+
+    .mode-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .choice-btn {
+      padding: 22px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-inset);
+      color: var(--text-main);
+      text-align: right;
+      cursor: pointer;
+      display: grid;
+      gap: 6px;
+    }
+    .choice-btn:hover { border-color: var(--gold); background: var(--bg-hover); }
+    .choice-title { font-size: 1.18rem; font-weight: 800; color: var(--gold); }
+    .choice-desc { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* شاشة 2: اختيار الكاتيقري / العشوائي */
+    .setup-card {
+      margin: 28px auto;
+      max-width: 760px;
+      padding: 26px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .setup-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .cat-btn {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-inset);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+    }
+    .cat-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .random-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    /* شاشة 3: اللعبة */
     header {
       display: flex;
       flex-wrap: wrap;
@@ -49,23 +151,21 @@
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
-
     .brand img {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid rgba(245, 197, 66, 0.65);
       background: var(--bg-inset);
     }
 
-    h1 { margin: 0; font-size: 1.35rem; color: var(--gold); }
-    .sub { margin: 2px 0 0; color: var(--text-muted); font-size: 0.88rem; }
-
+    h1 { margin: 0; font-size: 1.3rem; color: var(--gold); }
+    .sub { margin: 2px 0 0; color: var(--text-muted); font-size: 0.86rem; }
     .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     #timerBox {
-      min-width: 68px;
+      min-width: 66px;
       text-align: center;
       padding: 8px 12px;
       border-radius: 8px;
@@ -75,7 +175,6 @@
       border: 1px solid var(--border);
       color: var(--gold);
     }
-
     #timerBox.danger {
       color: #fff;
       background: rgba(248, 81, 73, 0.2);
@@ -88,32 +187,6 @@
       to { transform: scale(1.04); }
     }
 
-    .mode-switch {
-      display: inline-flex;
-      padding: 3px;
-      border-radius: 8px;
-      background: var(--bg-inset);
-      border: 1px solid var(--border);
-      gap: 3px;
-    }
-
-    .mode-btn {
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mode-btn.active {
-      background: var(--bg-hover);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
     .winner-banner {
       display: none;
       margin-top: 12px;
@@ -124,8 +197,8 @@
       text-align: center;
     }
     .winner-banner.show { display: block; }
-    .winner-title { font-size: 1.3rem; font-weight: 900; color: var(--gold); }
-    .winner-sub { margin-top: 4px; font-size: 0.92rem; color: var(--text-main); }
+    .winner-title { font-size: 1.25rem; font-weight: 900; color: var(--gold); }
+    .winner-sub { margin-top: 4px; font-size: 0.92rem; }
 
     .card {
       margin-top: 14px;
@@ -136,7 +209,6 @@
     }
 
     .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-
     .badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -145,14 +217,12 @@
       border: 1px solid var(--border);
       color: var(--text-muted);
     }
-
     .badge.gold {
       color: var(--gold);
       border-color: rgba(245, 197, 66, 0.45);
       background: var(--gold-soft);
       font-weight: 700;
     }
-
     .badge.kick-on {
       color: #071602;
       background: var(--kick);
@@ -160,7 +230,7 @@
       font-weight: 800;
     }
 
-    .riddle-title { margin: 4px 0 8px; font-size: 1.45rem; }
+    .riddle-title { margin: 4px 0 8px; font-size: 1.42rem; }
     .riddle-question {
       margin: 0 0 14px;
       padding: 15px;
@@ -178,7 +248,6 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-
     .hint {
       padding: 12px 14px;
       border-radius: 10px;
@@ -194,12 +263,7 @@
       border-color: rgba(245, 197, 66, 0.45);
       color: var(--text-main);
     }
-    .hint-tag {
-      font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 5px;
-    }
+    .hint-tag { font-size: 0.75rem; font-weight: 800; color: var(--gold); margin-bottom: 5px; }
 
     .answer-box {
       display: none;
@@ -214,14 +278,12 @@
     .answer-text { font-size: 1.2rem; font-weight: 900; }
     .answer-note { margin-top: 6px; color: var(--text-muted); font-size: 0.92rem; }
 
-    /* لوحة النقاط: جماعي أو فردي */
     .scores-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
-
     .score-card {
       padding: 12px 16px;
       border-radius: 10px;
@@ -270,12 +332,7 @@
     .solo-rank { color: var(--text-muted); margin-left: 6px; font-weight: 700; }
     .solo-pts { color: var(--gold); font-weight: 900; }
 
-    .picker {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .picker select {
       flex: 1 1 220px;
       border-radius: 8px;
@@ -303,12 +360,7 @@
       color: var(--kick);
       margin-bottom: 10px;
     }
-    .kick-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .kick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .kick-row input, .kick-row select {
       flex: 1 1 160px;
       border-radius: 8px;
@@ -319,11 +371,7 @@
       font-family: inherit;
     }
 
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
+    .controls-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .span-2 { grid-column: 1 / -1; }
 
     button {
@@ -383,123 +431,169 @@
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="brand">
-        <img src="art-logo.png.JPG" alt="ART" onerror="this.style.display='none'" />
-        <div>
-          <h1>فوازير ART</h1>
-          <p class="sub">سرعة بديهة... وتحدي شات</p>
+    <!-- الشاشة 1: واجهة البداية المنفصلة -->
+    <section class="screen active" id="screenSplash">
+      <div class="splash-card">
+        <img class="splash-logo" src="art-logo.png.JPG" alt="ART" onerror="this.style.display='none'" />
+        <h1 class="splash-title">فوازير ART</h1>
+        <p class="splash-sub">اختر طريقة اللعب للبدء</p>
+        <div class="mode-choices">
+          <button class="choice-btn" onclick="selectMode('solo')">
+            <span class="choice-title">لعب فردي</span>
+            <span class="choice-desc">كل شخص في الشات ينافس لحاله وتُحسب نقاطه في المتصدرين.</span>
+          </button>
+          <button class="choice-btn" onclick="selectMode('teams')">
+            <span class="choice-title">لعب أفرقة</span>
+            <span class="choice-desc">مواجهة مباشرة بين فريق أ وفريق ب.</span>
+          </button>
         </div>
-      </div>
-
-      <div class="top-right">
-        <div class="mode-switch obs-hide" role="group" aria-label="نمط اللعب">
-          <button class="mode-btn active" id="modeSoloBtn" onclick="setGameMode('solo')">فردي</button>
-          <button class="mode-btn" id="modeTeamsBtn" onclick="setGameMode('teams')">فريقين</button>
-        </div>
-        <div id="timerBox">30</div>
-        <button class="btn-gold obs-hide" id="obsBtn" onclick="toggleObsMode()">وضع OBS</button>
-        <button class="btn-ghost obs-hide" onclick="togglePanel()">إخفاء / إظهار</button>
-      </div>
-    </header>
-
-    <div class="winner-banner" id="winnerBanner">
-      <div class="winner-title" id="winnerTitle"></div>
-      <div class="winner-sub" id="winnerSub"></div>
-    </div>
-
-    <section class="card">
-      <div class="meta-row">
-        <span class="badge" id="riddleMeta">فزورة 1</span>
-        <span class="badge gold" id="riddleCat">منوع</span>
-        <span class="badge gold" id="modeBadge">النمط: فردي</span>
-        <span class="badge" id="hintCount">التلميحات: 0/3</span>
-        <span class="badge" id="kickStatusBadge">شات Kick: غير متصل</span>
-      </div>
-
-      <h2 class="riddle-title" id="riddleTitle"></h2>
-      <div class="riddle-question" id="riddleQuestion"></div>
-
-      <div class="hints-grid" id="hintsGrid"></div>
-
-      <div class="answer-box" id="answerBox">
-        <div class="answer-label">الجواب الرسمي من ART</div>
-        <div class="answer-text" id="answerText"></div>
-        <div class="answer-note" id="answerNote"></div>
       </div>
     </section>
 
-    <section class="card" id="controlPanel">
-      <!-- لوحة النقاط الفردية -->
-      <div class="solo-board" id="soloBoard">
-        <div class="solo-head">
-          <span>متصدرو الشات (لعب فردي)</span>
-          <button class="btn-ghost" style="padding:4px 10px;font-size:0.8rem;" onclick="resetPlayers()">تصفير المتصدرين</button>
+    <!-- الشاشة 2: اختيار الكاتيقري أو العشوائي -->
+    <section class="screen" id="screenSetup">
+      <div class="setup-card">
+        <div class="setup-top">
+          <div>
+            <h2 style="margin:0;color:var(--gold);">اختيار التصنيف</h2>
+            <p class="sub" id="setupModeLabel">النمط المختار: لعب فردي</p>
+          </div>
+          <button class="btn-ghost" onclick="showScreen('screenSplash')">تغيير طريقة اللعب</button>
         </div>
-        <div class="solo-list" id="soloList"></div>
+
+        <div class="cat-grid" id="categoryGrid"></div>
+
+        <div class="random-row">
+          <div>
+            <div style="font-weight:800;">أسئلة عشوائية</div>
+            <div class="sub">خلط ترتيب الأسئلة قبل بدء الجولة</div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;">
+            <input type="checkbox" id="randomToggle" checked style="width:18px;height:18px;accent-color:var(--gold);" />
+            <span>تفعيل</span>
+          </label>
+        </div>
+
+        <button class="btn-gold" style="width:100%;padding:14px;font-size:1.05rem;" onclick="startGame()">
+          ابدأ اللعبة
+        </button>
+      </div>
+    </section>
+
+    <!-- الشاشة 3: اللعبة -->
+    <section class="screen" id="screenGame">
+      <header>
+        <div class="brand">
+          <img src="art-logo.png.JPG" alt="ART" onerror="this.style.display='none'" />
+          <div>
+            <h1>فوازير ART</h1>
+            <p class="sub">سرعة بديهة... وتحدي شات</p>
+          </div>
+        </div>
+
+        <div class="top-right">
+          <div id="timerBox">30</div>
+          <button class="btn-ghost obs-hide" onclick="showScreen('screenSetup')">التصنيفات</button>
+          <button class="btn-ghost obs-hide" onclick="showScreen('screenSplash')">الرئيسية</button>
+          <button class="btn-gold obs-hide" id="obsBtn" onclick="toggleObsMode()">وضع OBS</button>
+          <button class="btn-ghost obs-hide" onclick="togglePanel()">التحكم</button>
+        </div>
+      </header>
+
+      <div class="winner-banner" id="winnerBanner">
+        <div class="winner-title" id="winnerTitle"></div>
+        <div class="winner-sub" id="winnerSub"></div>
       </div>
 
-      <!-- لوحة النقاط الجماعية -->
-      <div class="scores-grid" id="teamsBoard" style="display:none;">
-        <div class="score-card a">
-          <span>فريق أ</span>
-          <span class="score-num" id="scoreA">0</span>
-        </div>
-        <div class="score-card b">
-          <span>فريق ب</span>
-          <span class="score-num" id="scoreB">0</span>
-        </div>
-      </div>
-
-      <!-- ربط شات Kick تلقائياً -->
-      <div class="kick-box">
-        <div class="kick-title">
-          <span>ربط شات Kick (تلقائي عبر WebSocket)</span>
-          <span id="kickLastMsg" style="color:var(--text-muted);font-size:0.8rem;">بانتظار الرسائل...</span>
-        </div>
-        <div class="kick-row">
-          <input id="wsUrlInput" type="text" placeholder="ws://127.0.0.1:8080 أو wss://..." />
-          <button class="btn-kick" id="wsBtn" onclick="toggleWebSocket()">اتصال</button>
-        </div>
-        <div class="kick-row">
-          <input id="testUserInput" type="text" placeholder="اسم متابع للتجربة" value="متابع_كيك" />
-          <input id="testMsgInput" type="text" placeholder="اكتب رسالة الشات (مثال: !ج الظلال)" />
-          <select id="testTeamInput">
-            <option value="">بدون فريق (فردي)</option>
-            <option value="a">فريق أ</option>
-            <option value="b">فريق ب</option>
-          </select>
-          <button onclick="simulateKickMessage()">اختبار الرسالة</button>
-        </div>
-      </div>
-
-      <div class="picker">
-        <select id="riddleSelect" onchange="goToRiddle(this.value)"></select>
-        <button onclick="openEditModal()">تعديل</button>
-        <button onclick="duplicateRiddle()">تكرار</button>
-        <button class="btn-warn" onclick="deleteRiddle()">حذف</button>
-      </div>
-
-      <div class="controls-grid">
-        <div class="span-2 controls-grid" id="teamActions" style="display:none;padding:0;">
-          <button class="btn-a" onclick="addScore('a', 1)">+1 فريق أ</button>
-          <button class="btn-b" onclick="addScore('b', 1)">+1 فريق ب</button>
+      <section class="card">
+        <div class="meta-row">
+          <span class="badge" id="riddleMeta">فزورة 1</span>
+          <span class="badge gold" id="riddleCat">منوع</span>
+          <span class="badge gold" id="modeBadge">النمط: فردي</span>
+          <span class="badge" id="hintCount">التلميحات: 0/3</span>
+          <span class="badge" id="kickStatusBadge">شات Kick: غير متصل</span>
         </div>
 
-        <button class="span-2" id="soloActionBtn" onclick="awardManualPlayer()">+1 نقطة لاسم الاختبار (فردي)</button>
+        <h2 class="riddle-title" id="riddleTitle"></h2>
+        <div class="riddle-question" id="riddleQuestion"></div>
+        <div class="hints-grid" id="hintsGrid"></div>
 
-        <button onclick="revealNextHint()">كشف تلميح</button>
-        <button class="btn-ok" onclick="toggleAnswer()">كشف / إخفاء الجواب</button>
+        <div class="answer-box" id="answerBox">
+          <div class="answer-label">الجواب الرسمي من ART</div>
+          <div class="answer-text" id="answerText"></div>
+          <div class="answer-note" id="answerNote"></div>
+        </div>
+      </section>
 
-        <button id="timerBtn" onclick="toggleTimer()">بدء العدّاد (30ث)</button>
-        <button onclick="resetRound()">تصفير الجولة</button>
+      <section class="card" id="controlPanel">
+        <div class="solo-board" id="soloBoard">
+          <div class="solo-head">
+            <span>متصدرو الشات (لعب فردي)</span>
+            <button class="btn-ghost" style="padding:4px 10px;font-size:0.8rem;" onclick="resetPlayers()">تصفير المتصدرين</button>
+          </div>
+          <div class="solo-list" id="soloList"></div>
+        </div>
 
-        <button class="btn-gold span-2" onclick="nextRiddle()">الفزورة التالية</button>
+        <div class="scores-grid" id="teamsBoard" style="display:none;">
+          <div class="score-card a">
+            <span>فريق أ</span>
+            <span class="score-num" id="scoreA">0</span>
+          </div>
+          <div class="score-card b">
+            <span>فريق ب</span>
+            <span class="score-num" id="scoreB">0</span>
+          </div>
+        </div>
 
-        <button onclick="openNewModal()">إضافة فزورة / JSON</button>
-        <button onclick="exportJson()">تصدير JSON</button>
-        <button class="span-2" onclick="restoreDefaults()">استعادة الفوازير الافتراضية</button>
-      </div>
+        <div class="kick-box">
+          <div class="kick-title">
+            <span>ربط شات Kick (تلقائي عبر WebSocket)</span>
+            <span id="kickLastMsg" style="color:var(--text-muted);font-size:0.8rem;">بانتظار الرسائل...</span>
+          </div>
+          <div class="kick-row">
+            <input id="wsUrlInput" type="text" placeholder="ws://127.0.0.1:8080 أو wss://..." />
+            <button class="btn-kick" id="wsBtn" onclick="toggleWebSocket()">اتصال</button>
+          </div>
+          <div class="kick-row">
+            <input id="testUserInput" type="text" placeholder="اسم متابع للتجربة" value="متابع_كيك" />
+            <input id="testMsgInput" type="text" placeholder="اكتب رسالة الشات (مثال: !ج الظلال)" />
+            <select id="testTeamInput">
+              <option value="">بدون فريق (فردي)</option>
+              <option value="a">فريق أ</option>
+              <option value="b">فريق ب</option>
+            </select>
+            <button onclick="simulateKickMessage()">اختبار الرسالة</button>
+          </div>
+        </div>
+
+        <div class="picker">
+          <select id="riddleSelect" onchange="goToRiddle(this.value)"></select>
+          <button onclick="openEditModal()">تعديل</button>
+          <button onclick="duplicateRiddle()">تكرار</button>
+          <button class="btn-warn" onclick="deleteRiddle()">حذف</button>
+        </div>
+
+        <div class="controls-grid">
+          <div class="span-2 controls-grid" id="teamActions" style="display:none;padding:0;">
+            <button class="btn-a" onclick="addScore('a', 1)">+1 فريق أ</button>
+            <button class="btn-b" onclick="addScore('b', 1)">+1 فريق ب</button>
+          </div>
+
+          <button class="span-2" id="soloActionBtn" onclick="awardManualPlayer()">+1 نقطة لاسم الاختبار (فردي)</button>
+
+          <button onclick="revealNextHint()">كشف تلميح</button>
+          <button class="btn-ok" onclick="toggleAnswer()">كشف / إخفاء الجواب</button>
+
+          <button id="timerBtn" onclick="toggleTimer()">بدء العدّاد (30ث)</button>
+          <button onclick="resetRound()">تصفير الجولة</button>
+
+          <button class="btn-gold span-2" onclick="nextRiddle()">الفزورة التالية</button>
+
+          <button onclick="openNewModal()">إضافة فزورة / JSON</button>
+          <button onclick="exportJson()">تصدير JSON</button>
+          <button class="span-2" onclick="restoreDefaults()">استعادة الفوازير الافتراضية</button>
+        </div>
+      </section>
     </section>
   </div>
 
@@ -508,7 +602,7 @@
       <h3 id="modalTitle">إضافة فزورة جديدة</h3>
       <div class="field">
         <label>العنوان</label>
-        <input id="fTitle" type="text" placeholder="مثال: لغز الساعة المقلوبة" />
+        <input id="fTitle" type="text" />
       </div>
       <div class="field">
         <label>التصنيف</label>
@@ -523,30 +617,12 @@
         <label>نص الفزورة</label>
         <textarea id="fQuestion" rows="3"></textarea>
       </div>
-      <div class="field">
-        <label>التلميح الأول</label>
-        <input id="fHint1" type="text" />
-      </div>
-      <div class="field">
-        <label>التلميح الثاني</label>
-        <input id="fHint2" type="text" />
-      </div>
-      <div class="field">
-        <label>التلميح الثالث</label>
-        <input id="fHint3" type="text" />
-      </div>
-      <div class="field">
-        <label>الجواب</label>
-        <input id="fAnswer" type="text" />
-      </div>
-      <div class="field">
-        <label>شرح سريع (اختياري)</label>
-        <input id="fNote" type="text" />
-      </div>
-      <div class="field">
-        <label>JSON الفوازير</label>
-        <textarea id="fJson" rows="5"></textarea>
-      </div>
+      <div class="field"><label>التلميح الأول</label><input id="fHint1" type="text" /></div>
+      <div class="field"><label>التلميح الثاني</label><input id="fHint2" type="text" /></div>
+      <div class="field"><label>التلميح الثالث</label><input id="fHint3" type="text" /></div>
+      <div class="field"><label>الجواب</label><input id="fAnswer" type="text" /></div>
+      <div class="field"><label>شرح سريع (اختياري)</label><input id="fNote" type="text" /></div>
+      <div class="field"><label>JSON الفوازير</label><textarea id="fJson" rows="5"></textarea></div>
       <div class="modal-actions">
         <button class="btn-gold" onclick="saveRiddleForm()">حفظ</button>
         <button onclick="applyJson()">تطبيق JSON</button>
@@ -557,18 +633,15 @@
 
   <script>
     const RIDDLES_KEY = "art_riddles_cases_v1";
-    const SESSION_KEY = "art_riddles_session_v2";
+    const SESSION_KEY = "art_riddles_session_v3";
+    const CATEGORIES = ["الكل", "ذكاء ومنطق", "لغة وأدب", "أرقام وحساب", "مواقف وثقافة"];
 
     const DEFAULT_RIDDLES = [
       {
         title: "الضيف الذي لا يُدعى",
         category: "ذكاء ومنطق",
         question: "كلما زاد عددنا قلّ وزننا، وإذا ظهرنا في غرفة مظلمة لم نحتاج إلى باب. من نحن؟",
-        hints: [
-          "لا نحتاج إلى أكل أو شرب.",
-          "نختفي تماماً عند اشتداد الضوء.",
-          "ترافقك في كل خطوة حتى في الظلام."
-        ],
+        hints: ["لا نحتاج إلى أكل أو شرب.", "نختفي تماماً عند اشتداد الضوء.", "ترافقك في كل خطوة حتى في الظلام."],
         answer: "الظلال",
         accept: ["ظل", "الظل", "ظلال", "الظلال"],
         note: "كلما زادت مصادر الضوء وتعددت تداخل الظلال."
@@ -577,24 +650,16 @@
         title: "الكلمة المقلوبة",
         category: "لغة وأدب",
         question: "ما الكلمة العربية التي تُقرأ من اليمين إلى اليسار ومن اليسار إلى اليمين بنفس الشكل والمعنى؟",
-        hints: [
-          "تتكون من ثلاثة أحرف.",
-          "مرتبطة بالطعام أو الفاكهة.",
-          "مثالها الأشهر فاكهة صغيرة."
-        ],
+        hints: ["تتكون من ثلاثة أحرف.", "مرتبطة بالطعام أو الفاكهة.", "مثالها الأشهر فاكهة صغيرة."],
         answer: "توت",
-        accept: ["توت", "خوخ", "ليبي", "سلس"],
+        accept: ["توت", "خوخ"],
         note: "من ألعاب التناظر اللفظي السريعة في الشات."
       },
       {
         title: "قسّمها بالعدل",
         category: "أرقام وحساب",
         question: "معك 30 وأردت أن تقسمها على نصف، ثم تضيف 10. كم الناتج النهائي؟",
-        hints: [
-          "انتبه لصياغة السؤال وليس للقاعدة المعتادة.",
-          "القسمة على نصف (0.5) تعني الضرب في 2.",
-          "60 + 10 = ؟"
-        ],
+        hints: ["انتبه لصياغة السؤال وليس للقاعدة المعتادة.", "القسمة على نصف (0.5) تعني الضرب في 2.", "60 + 10 = ؟"],
         answer: "70",
         accept: ["70", "سبعين", "٧٠"],
         note: "30 ÷ 0.5 = 60، ثم + 10 = 70."
@@ -603,11 +668,7 @@
         title: "الباب بلا قفل",
         category: "مواقف وثقافة",
         question: "له أسنان ولا يعض، وله رأس ولا يفكر، ويفتح ما لا تفتحه اليد أحياناً. ما هو؟",
-        hints: [
-          "يُستخدم يومياً في البيت.",
-          "معدني غالباً.",
-          "يدخل في الثقب ثم يلف."
-        ],
+        hints: ["يُستخدم يومياً في البيت.", "معدني غالباً.", "يدخل في الثقب ثم يلف."],
         answer: "المفتاح",
         accept: ["مفتاح", "المفتاح"],
         note: "من الفوازير السريعة لفتح جو البث."
@@ -627,35 +688,79 @@
       try {
         const raw = localStorage.getItem(SESSION_KEY);
         return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
+      } catch (_) { return null; }
     }
 
-    let riddles = loadRiddles();
+    let allRiddles = loadRiddles();
     const saved = loadSession();
 
     let gameMode = saved?.gameMode === "teams" ? "teams" : "solo";
-    let idx = saved?.idx ?? 0;
+    let selectedCategory = saved?.selectedCategory || "الكل";
+    let activeDeck = allRiddles.slice();
+    let idx = 0;
     let scoreA = saved?.scoreA ?? 0;
     let scoreB = saved?.scoreB ?? 0;
     let players = saved?.players && typeof saved.players === "object" ? saved.players : {};
-    let revealedHints = saved?.revealedHints ?? 0;
-    let answerShown = Boolean(saved?.answerShown);
-    let sec = saved?.sec ?? 30;
+    let revealedHints = 0;
+    let answerShown = false;
+    let sec = 30;
     let editIdx = null;
     let timerId = null;
     let ws = null;
     let roundSolved = false;
 
-    function persistRiddles() {
-      localStorage.setItem(RIDDLES_KEY, JSON.stringify(riddles));
+    function persistRiddles() { localStorage.setItem(RIDDLES_KEY, JSON.stringify(allRiddles)); }
+    function persistSession() {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ gameMode, selectedCategory, scoreA, scoreB, players }));
     }
 
-    function persistSession() {
-      localStorage.setItem(SESSION_KEY, JSON.stringify({
-        gameMode, idx, scoreA, scoreB, players, revealedHints, answerShown, sec
-      }));
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (id === "screenSetup") renderSetup();
+    }
+
+    function selectMode(mode) {
+      gameMode = mode === "teams" ? "teams" : "solo";
+      persistSession();
+      showScreen("screenSetup");
+    }
+
+    function renderSetup() {
+      document.getElementById("setupModeLabel").textContent =
+        `النمط المختار: ${gameMode === "teams" ? "لعب أفرقة" : "لعب فردي"}`;
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const count = cat === "الكل"
+          ? allRiddles.length
+          : allRiddles.filter(r => r.category === cat).length;
+        const btn = document.createElement("button");
+        btn.className = `cat-btn ${selectedCategory === cat ? "selected" : ""}`;
+        btn.innerHTML = `<div>${cat}</div><div class="sub">${count} فزورة</div>`;
+        btn.onclick = () => {
+          selectedCategory = cat;
+          persistSession();
+          renderSetup();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function startGame() {
+      const pool = selectedCategory === "الكل"
+        ? allRiddles.slice()
+        : allRiddles.filter(r => r.category === selectedCategory);
+      activeDeck = pool.length ? pool.slice() : allRiddles.slice();
+      if (document.getElementById("randomToggle").checked) {
+        for (let i = activeDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [activeDeck[i], activeDeck[j]] = [activeDeck[j], activeDeck[i]];
+        }
+      }
+      idx = 0;
+      resetRound();
+      showScreen("screenGame");
     }
 
     function playTone(f1, f2, dur = 0.22, type = "triangle", vol = 0.25) {
@@ -677,61 +782,38 @@
 
     function normalizeArabic(str) {
       return String(str || "")
-        .trim()
-        .toLowerCase()
-        .replace(/^!ج\s*/i, "")
-        .replace(/^!answer\s*/i, "")
+        .trim().toLowerCase()
+        .replace(/^!ج\s*/i, "").replace(/^!answer\s*/i, "")
         .replace(/[\u064B-\u065F\u0670]/g, "")
-        .replace(/[إأآا]/g, "ا")
-        .replace(/ى/g, "ي")
-        .replace(/ة/g, "ه")
+        .replace(/[إأآا]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
         .replace(/[^\u0600-\u06FFa-z0-9\s]/gi, "")
-        .replace(/^ال(?=\S{2,})/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+        .replace(/^ال(?=\S{2,})/g, "").replace(/\s+/g, " ").trim();
     }
 
     function addPlayerScore(user, pts = 1) {
       const name = (user || "متابع").trim();
       players[name] = (players[name] || 0) + pts;
       persistSession();
-      render();
+      renderGame();
     }
 
-    function resetPlayers() {
-      players = {};
-      persistSession();
-      render();
-    }
-
+    function resetPlayers() { players = {}; persistSession(); renderGame(); }
     function awardManualPlayer() {
-      const user = document.getElementById("testUserInput").value.trim() || "متابع_كيك";
-      addPlayerScore(user, 1);
+      addPlayerScore(document.getElementById("testUserInput").value.trim() || "متابع_كيك", 1);
       playTone(520, 740, 0.14, "sine", 0.2);
-    }
-
-    function setGameMode(mode) {
-      gameMode = mode === "teams" ? "teams" : "solo";
-      persistSession();
-      render();
     }
 
     function handleIncomingChat(user, text, team) {
       if (!text) return;
-      const lastEl = document.getElementById("kickLastMsg");
-      if (lastEl) lastEl.textContent = `${user}: ${text}`;
-
+      document.getElementById("kickLastMsg").textContent = `${user}: ${text}`;
       if (roundSolved) return;
-      const current = riddles[idx];
+      const current = activeDeck[idx];
       if (!current) return;
 
       const userNorm = normalizeArabic(text);
       const candidates = [current.answer, ...(Array.isArray(current.accept) ? current.accept : [])]
-        .map(normalizeArabic)
-        .filter(Boolean);
-
-      const isMatch = candidates.some(c => userNorm === c || userNorm.includes(c));
-      if (!isMatch) return;
+        .map(normalizeArabic).filter(Boolean);
+      if (!candidates.some(c => userNorm === c || userNorm.includes(c))) return;
 
       roundSolved = true;
       answerShown = true;
@@ -740,98 +822,59 @@
       let rewardText = "";
       if (gameMode === "teams") {
         const t = (team || "").toLowerCase();
-        if (t === "a" || t === "أ") {
-          scoreA++;
-          rewardText = " • +1 لفريق أ";
-        } else if (t === "b" || t === "ب") {
-          scoreB++;
-          rewardText = " • +1 لفريق ب";
-        }
+        if (t === "a" || t === "أ") { scoreA++; rewardText = " • +1 لفريق أ"; }
+        else if (t === "b" || t === "ب") { scoreB++; rewardText = " • +1 لفريق ب"; }
       } else {
         addPlayerScore(user, 1);
         rewardText = " • +1 نقطة فردية";
       }
 
-      const banner = document.getElementById("winnerBanner");
       document.getElementById("winnerTitle").textContent = `إجابة صحيحة: ${user}${rewardText}`;
       document.getElementById("winnerSub").textContent = `كتب «${text}» — الجواب الرسمي: ${current.answer}`;
-      banner.classList.add("show");
-
+      document.getElementById("winnerBanner").classList.add("show");
       playTone(392, 784, 0.32, "triangle", 0.3);
       persistSession();
-      render();
+      renderGame();
     }
 
     function simulateKickMessage() {
-      const user = document.getElementById("testUserInput").value.trim() || "متابع_كيك";
-      const text = document.getElementById("testMsgInput").value.trim();
-      const team = document.getElementById("testTeamInput").value;
-      handleIncomingChat(user, text, team);
+      handleIncomingChat(
+        document.getElementById("testUserInput").value.trim() || "متابع_كيك",
+        document.getElementById("testMsgInput").value.trim(),
+        document.getElementById("testTeamInput").value
+      );
     }
 
     function toggleWebSocket() {
       const urlInput = document.getElementById("wsUrlInput");
       const btn = document.getElementById("wsBtn");
       const badge = document.getElementById("kickStatusBadge");
-
       if (ws) {
-        ws.close();
-        ws = null;
-        btn.textContent = "اتصال";
-        badge.textContent = "شات Kick: غير متصل";
-        badge.classList.remove("kick-on");
+        ws.close(); ws = null; btn.textContent = "اتصال";
+        badge.textContent = "شات Kick: غير متصل"; badge.classList.remove("kick-on");
         return;
       }
-
       const url = urlInput.value.trim();
-      if (!url) {
-        alert("اكتب رابط WebSocket أولاً (مثال: ws://127.0.0.1:8080)");
-        return;
-      }
-
+      if (!url) return alert("اكتب رابط WebSocket أولاً.");
       try {
         ws = new WebSocket(url);
         badge.textContent = "شات Kick: جاري الاتصال...";
-
-        ws.onopen = () => {
-          btn.textContent = "قطع الاتصال";
-          badge.textContent = "شات Kick: متصل";
-          badge.classList.add("kick-on");
-        };
-
-        ws.onmessage = (event) => {
+        ws.onopen = () => { btn.textContent = "قطع الاتصال"; badge.textContent = "شات Kick: متصل"; badge.classList.add("kick-on"); };
+        ws.onmessage = (e) => {
           try {
-            const data = JSON.parse(event.data);
-            const user = data.user || data.username || data.sender || "متابع";
-            const text = data.text || data.message || data.answer || "";
-            const team = data.team || "";
-            handleIncomingChat(user, text, team);
-          } catch (_) {
-            handleIncomingChat("Kick", event.data);
-          }
+            const d = JSON.parse(e.data);
+            handleIncomingChat(d.user || d.username || "متابع", d.text || d.message || d.answer || "", d.team || "");
+          } catch (_) { handleIncomingChat("Kick", e.data); }
         };
-
-        ws.onerror = () => {
-          badge.textContent = "شات Kick: خطأ بالاتصال";
-          badge.classList.remove("kick-on");
-        };
-
-        ws.onclose = () => {
-          ws = null;
-          btn.textContent = "اتصال";
-          badge.textContent = "شات Kick: غير متصل";
-          badge.classList.remove("kick-on");
-        };
-      } catch (_) {
-        alert("تعذر فتح الاتصال — تأكد من صيغة الرابط.");
-      }
+        ws.onerror = () => { badge.textContent = "شات Kick: خطأ بالاتصال"; badge.classList.remove("kick-on"); };
+        ws.onclose = () => { ws = null; btn.textContent = "اتصال"; badge.textContent = "شات Kick: غير متصل"; badge.classList.remove("kick-on"); };
+      } catch (_) { alert("تعذر فتح الاتصال."); }
     }
 
-    window.addEventListener("message", (event) => {
-      const data = event.data;
-      if (!data || typeof data !== "object") return;
-      if (data.type === "kick_chat" || data.answer || data.message) {
-        handleIncomingChat(data.user || "Kick", data.text || data.message || data.answer, data.team);
+    window.addEventListener("message", (e) => {
+      const d = e.data;
+      if (d && typeof d === "object" && (d.type === "kick_chat" || d.answer || d.message)) {
+        handleIncomingChat(d.user || "Kick", d.text || d.message || d.answer, d.team);
       }
     });
 
@@ -840,39 +883,18 @@
       if (team === "b") scoreB += pts;
       playTone(520, 740, 0.14, "sine", 0.2);
       persistSession();
-      render();
+      renderGame();
     }
 
-    function revealHint(i) {
-      if (i + 1 > revealedHints) {
-        revealedHints = i + 1;
-        playTone(380, 540, 0.14, "triangle", 0.18);
-        persistSession();
-        render();
-      }
-    }
-
+    function revealHint(i) { if (i + 1 > revealedHints) { revealedHints = i + 1; renderGame(); } }
     function revealNextHint() {
-      const current = riddles[idx];
-      if (!current) return;
-      if (revealedHints < current.hints.length) {
-        revealedHints++;
-        playTone(380, 540, 0.14, "triangle", 0.18);
-        persistSession();
-        render();
-      }
+      const c = activeDeck[idx];
+      if (c && revealedHints < c.hints.length) { revealedHints++; renderGame(); }
     }
-
-    function toggleAnswer() {
-      answerShown = !answerShown;
-      playTone(answerShown ? 260 : 400, answerShown ? 620 : 240, 0.25, "triangle", 0.28);
-      persistSession();
-      render();
-    }
+    function toggleAnswer() { answerShown = !answerShown; renderGame(); }
 
     function stopTimer() {
-      clearInterval(timerId);
-      timerId = null;
+      clearInterval(timerId); timerId = null;
       document.getElementById("timerBtn").textContent = "بدء العدّاد (30ث)";
       document.getElementById("timerBox").classList.remove("danger");
     }
@@ -885,72 +907,41 @@
         sec--;
         const box = document.getElementById("timerBox");
         box.textContent = sec;
-        if (sec <= 5 && sec > 0) {
-          box.classList.add("danger");
-          playTone(820, 620, 0.08, "square", 0.08);
-        }
-        persistSession();
-        if (sec <= 0) {
-          stopTimer();
-          playTone(220, 90, 0.35, "sawtooth", 0.2);
-          answerShown = true;
-          persistSession();
-          render();
-        }
+        if (sec <= 5 && sec > 0) box.classList.add("danger");
+        if (sec <= 0) { stopTimer(); answerShown = true; renderGame(); }
       }, 1000);
     }
 
     function resetRound() {
-      stopTimer();
-      sec = 30;
-      revealedHints = 0;
-      answerShown = false;
-      roundSolved = false;
+      stopTimer(); sec = 30; revealedHints = 0; answerShown = false; roundSolved = false;
       document.getElementById("winnerBanner").classList.remove("show");
       document.getElementById("timerBox").textContent = sec;
-      persistSession();
-      render();
+      renderGame();
     }
 
-    function nextRiddle() {
-      if (!riddles.length) return;
-      idx = (idx + 1) % riddles.length;
-      resetRound();
-    }
-
-    function goToRiddle(val) {
-      const n = parseInt(val, 10);
-      if (isNaN(n) || n < 0 || n >= riddles.length) return;
-      idx = n;
-      resetRound();
-    }
+    function nextRiddle() { idx = (idx + 1) % activeDeck.length; resetRound(); }
+    function goToRiddle(v) { const n = parseInt(v, 10); if (!isNaN(n) && activeDeck[n]) { idx = n; resetRound(); } }
 
     function duplicateRiddle() {
-      const current = riddles[idx];
-      if (!current) return;
-      const copy = structuredClone(current);
-      copy.title = `${current.title} (نسخة)`;
-      riddles.splice(idx + 1, 0, copy);
-      idx++;
-      persistRiddles();
-      resetRound();
+      const c = activeDeck[idx]; if (!c) return;
+      const copy = structuredClone(c); copy.title = `${c.title} (نسخة)`;
+      allRiddles.push(copy); activeDeck.splice(idx + 1, 0, copy); idx++;
+      persistRiddles(); resetRound();
     }
 
     function deleteRiddle() {
-      if (riddles.length <= 1) {
-        alert("لازم تبقى فزورة واحدة على الأقل.");
-        return;
-      }
-      if (!confirm(`تحذف "${riddles[idx].title}"؟`)) return;
-      riddles.splice(idx, 1);
-      if (idx >= riddles.length) idx = riddles.length - 1;
-      persistRiddles();
-      resetRound();
+      if (allRiddles.length <= 1) return alert("لازم تبقى فزورة واحدة على الأقل.");
+      const c = activeDeck[idx];
+      if (!confirm(`تحذف "${c.title}"؟`)) return;
+      allRiddles = allRiddles.filter(r => r !== c);
+      activeDeck.splice(idx, 1);
+      if (idx >= activeDeck.length) idx = Math.max(0, activeDeck.length - 1);
+      persistRiddles(); resetRound();
     }
 
     function togglePanel() {
-      const panel = document.getElementById("controlPanel");
-      panel.style.display = panel.style.display === "none" ? "block" : "none";
+      const p = document.getElementById("controlPanel");
+      p.style.display = p.style.display === "none" ? "block" : "none";
     }
 
     function toggleObsMode() {
@@ -964,164 +955,112 @@
       document.getElementById("modalTitle").textContent = "إضافة فزورة جديدة";
       fTitle.value = fQuestion.value = fHint1.value = fHint2.value = fHint3.value = fAnswer.value = fNote.value = "";
       fCategory.value = "ذكاء ومنطق";
-      fJson.value = JSON.stringify(riddles, null, 2);
+      fJson.value = JSON.stringify(allRiddles, null, 2);
       document.getElementById("modalBackdrop").style.display = "grid";
     }
 
     function openEditModal() {
-      const r = riddles[idx];
-      if (!r) return;
-      editIdx = idx;
+      const r = activeDeck[idx]; if (!r) return;
+      editIdx = allRiddles.indexOf(r);
       document.getElementById("modalTitle").textContent = `تعديل: ${r.title}`;
-      fTitle.value = r.title || "";
-      fCategory.value = r.category || "ذكاء ومنطق";
-      fQuestion.value = r.question || "";
-      fHint1.value = r.hints?.[0] || "";
-      fHint2.value = r.hints?.[1] || "";
-      fHint3.value = r.hints?.[2] || "";
-      fAnswer.value = r.answer || "";
-      fNote.value = r.note || "";
-      fJson.value = JSON.stringify(riddles, null, 2);
+      fTitle.value = r.title || ""; fCategory.value = r.category || "ذكاء ومنطق";
+      fQuestion.value = r.question || ""; fHint1.value = r.hints?.[0] || "";
+      fHint2.value = r.hints?.[1] || ""; fHint3.value = r.hints?.[2] || "";
+      fAnswer.value = r.answer || ""; fNote.value = r.note || "";
+      fJson.value = JSON.stringify(allRiddles, null, 2);
       document.getElementById("modalBackdrop").style.display = "grid";
     }
 
-    function closeModal() {
-      document.getElementById("modalBackdrop").style.display = "none";
-      editIdx = null;
-    }
+    function closeModal() { document.getElementById("modalBackdrop").style.display = "none"; editIdx = null; }
 
     function saveRiddleForm() {
-      const title = fTitle.value.trim();
-      const question = fQuestion.value.trim();
-      const answer = fAnswer.value.trim();
+      const title = fTitle.value.trim(), question = fQuestion.value.trim(), answer = fAnswer.value.trim();
       if (!title || !question || !answer) return;
-
       const obj = {
-        title,
-        category: fCategory.value,
-        question,
-        hints: [
-          fHint1.value.trim() || "تلميح أول",
-          fHint2.value.trim() || "تلميح ثاني",
-          fHint3.value.trim() || "تلميح ثالث"
-        ],
-        answer,
-        note: fNote.value.trim()
+        title, category: fCategory.value, question,
+        hints: [fHint1.value.trim() || "تلميح أول", fHint2.value.trim() || "تلميح ثاني", fHint3.value.trim() || "تلميح ثالث"],
+        answer, note: fNote.value.trim()
       };
-
-      if (editIdx !== null) {
-        riddles[editIdx] = obj;
-        idx = editIdx;
-      } else {
-        riddles.push(obj);
-        idx = riddles.length - 1;
-      }
-      persistRiddles();
-      closeModal();
-      resetRound();
+      if (editIdx >= 0) { allRiddles[editIdx] = obj; activeDeck[idx] = obj; }
+      else { allRiddles.push(obj); activeDeck.push(obj); idx = activeDeck.length - 1; }
+      persistRiddles(); closeModal(); resetRound();
     }
 
     function applyJson() {
       try {
         const parsed = JSON.parse(fJson.value);
         if (!Array.isArray(parsed) || !parsed.length) throw new Error();
-        riddles = parsed;
-        idx = 0;
-        persistRiddles();
-        closeModal();
-        resetRound();
-      } catch (_) {
-        alert("صيغة JSON غير صحيحة");
-      }
+        allRiddles = parsed; activeDeck = allRiddles.slice(); idx = 0;
+        persistRiddles(); closeModal(); resetRound();
+      } catch (_) { alert("صيغة JSON غير صحيحة"); }
     }
 
     function exportJson() {
-      const blob = new Blob([JSON.stringify(riddles, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "art-riddles.json";
-      a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(allRiddles, null, 2)], { type: "application/json" }));
+      a.download = "art-riddles.json"; a.click();
     }
 
     function restoreDefaults() {
-      riddles = structuredClone(DEFAULT_RIDDLES);
-      idx = 0;
-      scoreA = 0;
-      scoreB = 0;
-      players = {};
-      persistRiddles();
-      resetRound();
+      allRiddles = structuredClone(DEFAULT_RIDDLES); activeDeck = allRiddles.slice();
+      idx = 0; scoreA = 0; scoreB = 0; players = {};
+      persistRiddles(); persistSession(); resetRound();
     }
 
-    function render() {
-      const current = riddles[idx] || riddles[0];
-      if (!current) return;
-
-      document.getElementById("modeSoloBtn").classList.toggle("active", gameMode === "solo");
-      document.getElementById("modeTeamsBtn").classList.toggle("active", gameMode === "teams");
-      document.getElementById("modeBadge").textContent = gameMode === "teams" ? "النمط: فريقين" : "النمط: فردي";
-
+    function renderGame() {
+      const c = activeDeck[idx] || allRiddles[0];
+      if (!c) return;
+      document.getElementById("modeBadge").textContent = gameMode === "teams" ? "النمط: أفرقة" : "النمط: فردي";
       document.getElementById("soloBoard").style.display = gameMode === "solo" ? "block" : "none";
       document.getElementById("soloActionBtn").style.display = gameMode === "solo" ? "block" : "none";
       document.getElementById("teamsBoard").style.display = gameMode === "teams" ? "grid" : "none";
       document.getElementById("teamActions").style.display = gameMode === "teams" ? "grid" : "none";
 
-      const soloList = document.getElementById("soloList");
       const sorted = Object.entries(players).sort((a, b) => b[1] - a[1]).slice(0, 8);
-      if (!sorted.length) {
-        soloList.innerHTML = `<div class="solo-item" style="color:var(--text-muted);">لا توجد نقاط فردية بعد</div>`;
-      } else {
-        soloList.innerHTML = sorted.map(([name, pts], i) => `
-          <div class="solo-item">
-            <span><span class="solo-rank">#${i + 1}</span>${name}</span>
-            <span class="solo-pts">${pts}</span>
-          </div>
-        `).join("");
-      }
+      document.getElementById("soloList").innerHTML = sorted.length
+        ? sorted.map(([n, p], i) => `<div class="solo-item"><span><span class="solo-rank">#${i + 1}</span>${n}</span><span class="solo-pts">${p}</span></div>`).join("")
+        : `<div class="solo-item" style="color:var(--text-muted);">لا توجد نقاط فردية بعد</div>`;
 
       document.getElementById("timerBox").textContent = sec;
-      document.getElementById("riddleMeta").textContent = `فزورة ${idx + 1} من ${riddles.length}`;
-      document.getElementById("riddleCat").textContent = current.category || "منوع";
-      document.getElementById("hintCount").textContent = `التلميحات: ${revealedHints}/${current.hints.length}`;
-      document.getElementById("riddleTitle").textContent = current.title;
-      document.getElementById("riddleQuestion").textContent = current.question;
+      document.getElementById("riddleMeta").textContent = `فزورة ${idx + 1} من ${activeDeck.length}`;
+      document.getElementById("riddleCat").textContent = c.category || "منوع";
+      document.getElementById("hintCount").textContent = `التلميحات: ${revealedHints}/${c.hints.length}`;
+      document.getElementById("riddleTitle").textContent = c.title;
+      document.getElementById("riddleQuestion").textContent = c.question;
 
       const grid = document.getElementById("hintsGrid");
       grid.innerHTML = "";
-      current.hints.forEach((h, i) => {
+      c.hints.forEach((h, i) => {
         const shown = i < revealedHints;
         const el = document.createElement("div");
         el.className = `hint ${shown ? "revealed" : ""}`;
         el.onclick = () => revealHint(i);
-        el.innerHTML = `
-          <div class="hint-tag">${shown ? `تلميح #${i + 1}` : `تلميح مخفي #${i + 1}`}</div>
-          <div>${shown ? h : "اضغط لكشف التلميح"}</div>
-        `;
+        el.innerHTML = `<div class="hint-tag">${shown ? `تلميح #${i + 1}` : `تلميح مخفي #${i + 1}`}</div><div>${shown ? h : "اضغط لكشف التلميح"}</div>`;
         grid.appendChild(el);
       });
 
       const ansBox = document.getElementById("answerBox");
       ansBox.classList.toggle("show", answerShown);
-      document.getElementById("answerText").textContent = current.answer;
+      document.getElementById("answerText").textContent = c.answer;
       const noteEl = document.getElementById("answerNote");
-      noteEl.textContent = current.note || "";
-      noteEl.style.display = current.note ? "block" : "none";
+      noteEl.textContent = c.note || "";
+      noteEl.style.display = c.note ? "block" : "none";
 
       document.getElementById("scoreA").textContent = scoreA;
       document.getElementById("scoreB").textContent = scoreB;
 
       const sel = document.getElementById("riddleSelect");
       sel.innerHTML = "";
-      riddles.forEach((r, i) => {
+      activeDeck.forEach((r, i) => {
         const opt = document.createElement("option");
-        opt.value = i;
-        opt.textContent = `${i + 1}. ${r.title}`;
+        opt.value = i; opt.textContent = `${i + 1}. ${r.title}`;
         if (i === idx) opt.selected = true;
         sel.appendChild(opt);
       });
     }
 
-    render();
+    renderSetup();
+    renderGame();
   </script>
 </body>
 </html>
