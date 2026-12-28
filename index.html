@@ -6,18 +6,21 @@
   <title>فوازير ART</title>
   <style>
     :root {
-      --bg-main: #0e0e13;
-      --bg-card: #181822;
-      --bg-panel: #13131b;
-      --text-main: #f5f5f7;
-      --text-muted: #a8a8b8;
-      --accent-gold: #f5c542;
-      --team-a: #38bdf8;
-      --team-b: #f97316;
-      --ok: #22c55e;
-      --warn: #ff3b5c;
+      --bg-canvas: #0d1117;
+      --bg-card: #161b22;
+      --bg-inset: #0b0f14;
+      --bg-hover: #21262d;
+      --text-main: #e6edf3;
+      --text-muted: #8b949e;
+      --border: #30363d;
+      --border-subtle: rgba(240, 246, 252, 0.1);
+      --gold: #f5c542;
+      --gold-soft: rgba(245, 197, 66, 0.14);
+      --team-a: #58a6ff;
+      --team-b: #f78166;
+      --ok: #3fb950;
+      --warn: #f85149;
       --kick: #53fc18;
-      --border: rgba(255, 255, 255, 0.12);
     }
 
     * { box-sizing: border-box; }
@@ -26,12 +29,12 @@
       margin: 0;
       padding: 18px;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #1d1c2b, var(--bg-main) 65%);
+      background: var(--bg-canvas);
       color: var(--text-main);
       min-height: 100vh;
     }
 
-    .wrap { max-width: 1060px; margin: 0 auto; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
 
     header {
       display: flex;
@@ -39,76 +42,95 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      padding: 16px 22px;
+      padding: 14px 20px;
       background: var(--bg-card);
-      border: 1px solid rgba(245, 197, 66, 0.45);
-      border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand img {
-      width: 64px;
-      height: 64px;
+      width: 56px;
+      height: 56px;
       object-fit: cover;
-      border-radius: 14px;
-      border: 2px solid var(--accent-gold);
-      background: #0b0b0f;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 197, 66, 0.65);
+      background: var(--bg-inset);
     }
 
-    h1 { margin: 0; font-size: 1.45rem; color: var(--accent-gold); }
-    .sub { margin: 3px 0 0; color: var(--text-muted); font-size: 0.92rem; }
+    h1 { margin: 0; font-size: 1.35rem; color: var(--gold); }
+    .sub { margin: 2px 0 0; color: var(--text-muted); font-size: 0.88rem; }
 
     .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     #timerBox {
-      min-width: 72px;
+      min-width: 68px;
       text-align: center;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 1.35rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 1.25rem;
       font-weight: 800;
-      background: #101018;
-      border: 1px solid rgba(245, 197, 66, 0.5);
-      color: var(--accent-gold);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      color: var(--gold);
     }
 
     #timerBox.danger {
       color: #fff;
-      background: rgba(255, 59, 92, 0.25);
+      background: rgba(248, 81, 73, 0.2);
       border-color: var(--warn);
       animation: pulse 0.6s infinite alternate;
     }
 
     @keyframes pulse {
       from { transform: scale(1); }
-      to { transform: scale(1.05); }
+      to { transform: scale(1.04); }
     }
 
-    /* بانر الفائز من شات كيك */
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .mode-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
     .winner-banner {
       display: none;
-      margin-top: 14px;
-      padding: 16px 22px;
-      border-radius: 16px;
-      border: 2px solid var(--accent-gold);
-      background: linear-gradient(135deg, rgba(245, 197, 66, 0.2), rgba(24, 24, 34, 0.96));
+      margin-top: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 197, 66, 0.7);
+      background: var(--gold-soft);
       text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    .winner-banner.show { display: block; animation: pop 0.25s ease; }
-    @keyframes pop {
-      from { transform: scale(0.96); opacity: 0.6; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .winner-title { font-size: 1.45rem; font-weight: 900; color: var(--accent-gold); }
-    .winner-sub { margin-top: 4px; font-size: 0.95rem; color: var(--text-main); }
+    .winner-banner.show { display: block; }
+    .winner-title { font-size: 1.3rem; font-weight: 900; color: var(--gold); }
+    .winner-sub { margin-top: 4px; font-size: 0.92rem; color: var(--text-main); }
 
     .card {
-      margin-top: 16px;
-      padding: 22px;
-      border-radius: 18px;
+      margin-top: 14px;
+      padding: 20px;
+      border-radius: 12px;
       background: var(--bg-card);
       border: 1px solid var(--border);
     }
@@ -116,36 +138,36 @@
     .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 
     .badge {
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      background: rgba(255, 255, 255, 0.07);
+      font-size: 0.8rem;
+      background: var(--bg-inset);
       border: 1px solid var(--border);
       color: var(--text-muted);
     }
 
     .badge.gold {
-      color: var(--accent-gold);
+      color: var(--gold);
       border-color: rgba(245, 197, 66, 0.45);
-      background: rgba(245, 197, 66, 0.1);
+      background: var(--gold-soft);
       font-weight: 700;
     }
 
     .badge.kick-on {
-      color: #0b1f04;
+      color: #071602;
       background: var(--kick);
       border-color: var(--kick);
       font-weight: 800;
     }
 
-    .riddle-title { margin: 4px 0 8px; font-size: 1.55rem; }
+    .riddle-title { margin: 4px 0 8px; font-size: 1.45rem; }
     .riddle-question {
-      margin: 0 0 16px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--bg-panel);
-      border: 1px solid rgba(245, 197, 66, 0.25);
-      font-size: 1.15rem;
+      margin: 0 0 14px;
+      padding: 15px;
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-size: 1.12rem;
       line-height: 1.75;
       white-space: pre-line;
     }
@@ -154,89 +176,129 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hint {
       padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--bg-panel);
-      border: 1px dashed rgba(245, 197, 66, 0.35);
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px dashed var(--border);
       color: var(--text-muted);
-      min-height: 76px;
+      min-height: 74px;
       line-height: 1.55;
       cursor: pointer;
     }
-    .hint.revealed { border-style: solid; color: var(--text-main); }
+    .hint.revealed {
+      border-style: solid;
+      border-color: rgba(245, 197, 66, 0.45);
+      color: var(--text-main);
+    }
     .hint-tag {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      color: var(--accent-gold);
-      margin-bottom: 6px;
+      color: var(--gold);
+      margin-bottom: 5px;
     }
 
     .answer-box {
       display: none;
-      margin-top: 14px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 2px solid var(--ok);
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(63, 185, 80, 0.12);
+      border: 1px solid var(--ok);
     }
     .answer-box.show { display: block; }
-    .answer-label { font-size: 0.85rem; color: var(--ok); font-weight: 800; margin-bottom: 4px; }
-    .answer-text { font-size: 1.25rem; font-weight: 900; color: var(--text-main); }
-    .answer-note { margin-top: 6px; color: var(--text-muted); font-size: 0.95rem; }
+    .answer-label { font-size: 0.82rem; color: var(--ok); font-weight: 800; margin-bottom: 4px; }
+    .answer-text { font-size: 1.2rem; font-weight: 900; }
+    .answer-note { margin-top: 6px; color: var(--text-muted); font-size: 0.92rem; }
 
+    /* لوحة النقاط: جماعي أو فردي */
     .scores-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .score-card {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: var(--bg-panel);
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--bg-inset);
       border: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 800;
     }
-    .score-card.a { border-color: rgba(56, 189, 248, 0.45); color: var(--team-a); }
-    .score-card.b { border-color: rgba(249, 115, 22, 0.45); color: var(--team-b); }
-    .score-num { font-size: 1.5rem; }
+    .score-card.a { border-color: rgba(88, 166, 255, 0.5); color: var(--team-a); }
+    .score-card.b { border-color: rgba(247, 129, 102, 0.5); color: var(--team-b); }
+    .score-num { font-size: 1.4rem; }
+
+    .solo-board {
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+    }
+    .solo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .solo-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 8px;
+    }
+    .solo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .solo-rank { color: var(--text-muted); margin-left: 6px; font-weight: 700; }
+    .solo-pts { color: var(--gold); font-weight: 900; }
 
     .picker {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .picker select {
       flex: 1 1 220px;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 10px;
-      background: var(--bg-main);
+      background: var(--bg-inset);
       color: var(--text-main);
       border: 1px solid var(--border);
       font-family: inherit;
     }
 
     .kick-box {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding: 14px;
-      border-radius: 14px;
-      background: var(--bg-panel);
-      border: 1px solid rgba(83, 252, 24, 0.3);
+      border-radius: 10px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
     }
     .kick-title {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.92rem;
+      gap: 8px;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--kick);
       margin-bottom: 10px;
@@ -247,12 +309,12 @@
       gap: 8px;
       margin-bottom: 8px;
     }
-    .kick-row input {
-      flex: 1 1 180px;
-      border-radius: 10px;
+    .kick-row input, .kick-row select {
+      flex: 1 1 160px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       padding: 9px 11px;
-      background: var(--bg-main);
+      background: var(--bg-card);
       color: var(--text-main);
       font-family: inherit;
     }
@@ -260,27 +322,28 @@
     .controls-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
     .span-2 { grid-column: 1 / -1; }
 
     button {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       color: var(--text-main);
-      background: #232332;
+      background: var(--bg-hover);
+      font-family: inherit;
     }
-    button:hover { filter: brightness(1.08); }
-    .btn-gold { background: var(--accent-gold); color: #1b1400; border: none; }
-    .btn-ok { background: var(--ok); color: #06210f; border: none; }
-    .btn-kick { background: var(--kick); color: #091d03; border: none; }
-    .btn-warn { background: var(--warn); color: #fff; border: none; }
-    .btn-a { background: var(--team-a); color: #071926; border: none; }
-    .btn-b { background: var(--team-b); color: #240d02; border: none; }
+    button:hover { border-color: #8b949e; }
+    .btn-gold { background: var(--gold); color: #141003; border-color: var(--gold); }
+    .btn-ok { background: var(--ok); color: #061b0b; border-color: var(--ok); }
+    .btn-kick { background: var(--kick); color: #081a03; border-color: var(--kick); }
+    .btn-warn { background: rgba(248, 81, 73, 0.16); color: #ff7b72; border-color: rgba(248, 81, 73, 0.45); }
+    .btn-a { background: rgba(88, 166, 255, 0.16); color: var(--team-a); border-color: rgba(88, 166, 255, 0.45); }
+    .btn-b { background: rgba(247, 129, 102, 0.16); color: var(--team-b); border-color: rgba(247, 129, 102, 0.45); }
     .btn-ghost { background: transparent; color: var(--text-muted); }
 
     body.obs-mode #controlPanel,
@@ -290,7 +353,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(1, 4, 9, 0.78);
       place-items: center;
       padding: 14px;
       z-index: 50;
@@ -299,19 +362,19 @@
       width: min(700px, 96vw);
       background: var(--bg-card);
       padding: 20px;
-      border-radius: 16px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       max-height: 90vh;
       overflow: auto;
     }
     .field { display: grid; gap: 6px; margin-bottom: 12px; }
-    .field label { font-size: 0.9rem; color: var(--text-muted); }
+    .field label { font-size: 0.88rem; color: var(--text-muted); }
     .field input, .field textarea, .field select {
       width: 100%;
-      border-radius: 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       padding: 10px;
-      background: var(--bg-main);
+      background: var(--bg-inset);
       color: var(--text-main);
       font-family: inherit;
     }
@@ -328,10 +391,15 @@
           <p class="sub">سرعة بديهة... وتحدي شات</p>
         </div>
       </div>
+
       <div class="top-right">
+        <div class="mode-switch obs-hide" role="group" aria-label="نمط اللعب">
+          <button class="mode-btn active" id="modeSoloBtn" onclick="setGameMode('solo')">فردي</button>
+          <button class="mode-btn" id="modeTeamsBtn" onclick="setGameMode('teams')">فريقين</button>
+        </div>
         <div id="timerBox">30</div>
         <button class="btn-gold obs-hide" id="obsBtn" onclick="toggleObsMode()">وضع OBS</button>
-        <button class="btn-ghost obs-hide" onclick="togglePanel()">إخفاء / إظهار التحكم</button>
+        <button class="btn-ghost obs-hide" onclick="togglePanel()">إخفاء / إظهار</button>
       </div>
     </header>
 
@@ -344,6 +412,7 @@
       <div class="meta-row">
         <span class="badge" id="riddleMeta">فزورة 1</span>
         <span class="badge gold" id="riddleCat">منوع</span>
+        <span class="badge gold" id="modeBadge">النمط: فردي</span>
         <span class="badge" id="hintCount">التلميحات: 0/3</span>
         <span class="badge" id="kickStatusBadge">شات Kick: غير متصل</span>
       </div>
@@ -361,7 +430,28 @@
     </section>
 
     <section class="card" id="controlPanel">
-      <!-- قسم ربط شات Kick تلقائياً -->
+      <!-- لوحة النقاط الفردية -->
+      <div class="solo-board" id="soloBoard">
+        <div class="solo-head">
+          <span>متصدرو الشات (لعب فردي)</span>
+          <button class="btn-ghost" style="padding:4px 10px;font-size:0.8rem;" onclick="resetPlayers()">تصفير المتصدرين</button>
+        </div>
+        <div class="solo-list" id="soloList"></div>
+      </div>
+
+      <!-- لوحة النقاط الجماعية -->
+      <div class="scores-grid" id="teamsBoard" style="display:none;">
+        <div class="score-card a">
+          <span>فريق أ</span>
+          <span class="score-num" id="scoreA">0</span>
+        </div>
+        <div class="score-card b">
+          <span>فريق ب</span>
+          <span class="score-num" id="scoreB">0</span>
+        </div>
+      </div>
+
+      <!-- ربط شات Kick تلقائياً -->
       <div class="kick-box">
         <div class="kick-title">
           <span>ربط شات Kick (تلقائي عبر WebSocket)</span>
@@ -373,7 +463,12 @@
         </div>
         <div class="kick-row">
           <input id="testUserInput" type="text" placeholder="اسم متابع للتجربة" value="متابع_كيك" />
-          <input id="testMsgInput" type="text" placeholder="اكتب رسالة الشات للتجربة (مثال: !ج الظلال)" />
+          <input id="testMsgInput" type="text" placeholder="اكتب رسالة الشات (مثال: !ج الظلال)" />
+          <select id="testTeamInput">
+            <option value="">بدون فريق (فردي)</option>
+            <option value="a">فريق أ</option>
+            <option value="b">فريق ب</option>
+          </select>
           <button onclick="simulateKickMessage()">اختبار الرسالة</button>
         </div>
       </div>
@@ -385,20 +480,13 @@
         <button class="btn-warn" onclick="deleteRiddle()">حذف</button>
       </div>
 
-      <div class="scores-grid">
-        <div class="score-card a">
-          <span>فريق أ</span>
-          <span class="score-num" id="scoreA">0</span>
-        </div>
-        <div class="score-card b">
-          <span>فريق ب</span>
-          <span class="score-num" id="scoreB">0</span>
-        </div>
-      </div>
-
       <div class="controls-grid">
-        <button class="btn-a" onclick="addScore('a', 1)">+1 فريق أ</button>
-        <button class="btn-b" onclick="addScore('b', 1)">+1 فريق ب</button>
+        <div class="span-2 controls-grid" id="teamActions" style="display:none;padding:0;">
+          <button class="btn-a" onclick="addScore('a', 1)">+1 فريق أ</button>
+          <button class="btn-b" onclick="addScore('b', 1)">+1 فريق ب</button>
+        </div>
+
+        <button class="span-2" id="soloActionBtn" onclick="awardManualPlayer()">+1 نقطة لاسم الاختبار (فردي)</button>
 
         <button onclick="revealNextHint()">كشف تلميح</button>
         <button class="btn-ok" onclick="toggleAnswer()">كشف / إخفاء الجواب</button>
@@ -469,7 +557,7 @@
 
   <script>
     const RIDDLES_KEY = "art_riddles_cases_v1";
-    const SESSION_KEY = "art_riddles_session_v1";
+    const SESSION_KEY = "art_riddles_session_v2";
 
     const DEFAULT_RIDDLES = [
       {
@@ -547,9 +635,11 @@
     let riddles = loadRiddles();
     const saved = loadSession();
 
+    let gameMode = saved?.gameMode === "teams" ? "teams" : "solo";
     let idx = saved?.idx ?? 0;
     let scoreA = saved?.scoreA ?? 0;
     let scoreB = saved?.scoreB ?? 0;
+    let players = saved?.players && typeof saved.players === "object" ? saved.players : {};
     let revealedHints = saved?.revealedHints ?? 0;
     let answerShown = Boolean(saved?.answerShown);
     let sec = saved?.sec ?? 30;
@@ -564,7 +654,7 @@
 
     function persistSession() {
       localStorage.setItem(SESSION_KEY, JSON.stringify({
-        idx, scoreA, scoreB, revealedHints, answerShown, sec
+        gameMode, idx, scoreA, scoreB, players, revealedHints, answerShown, sec
       }));
     }
 
@@ -585,7 +675,6 @@
       } catch (_) {}
     }
 
-    /* تنظيف النص العربي للمطابقة الدقيقة */
     function normalizeArabic(str) {
       return String(str || "")
         .trim()
@@ -600,6 +689,31 @@
         .replace(/^ال(?=\S{2,})/g, "")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    function addPlayerScore(user, pts = 1) {
+      const name = (user || "متابع").trim();
+      players[name] = (players[name] || 0) + pts;
+      persistSession();
+      render();
+    }
+
+    function resetPlayers() {
+      players = {};
+      persistSession();
+      render();
+    }
+
+    function awardManualPlayer() {
+      const user = document.getElementById("testUserInput").value.trim() || "متابع_كيك";
+      addPlayerScore(user, 1);
+      playTone(520, 740, 0.14, "sine", 0.2);
+    }
+
+    function setGameMode(mode) {
+      gameMode = mode === "teams" ? "teams" : "solo";
+      persistSession();
+      render();
     }
 
     function handleIncomingChat(user, text, team) {
@@ -623,11 +737,23 @@
       answerShown = true;
       stopTimer();
 
-      if (team === "a" || team === "أ") scoreA++;
-      if (team === "b" || team === "ب") scoreB++;
+      let rewardText = "";
+      if (gameMode === "teams") {
+        const t = (team || "").toLowerCase();
+        if (t === "a" || t === "أ") {
+          scoreA++;
+          rewardText = " • +1 لفريق أ";
+        } else if (t === "b" || t === "ب") {
+          scoreB++;
+          rewardText = " • +1 لفريق ب";
+        }
+      } else {
+        addPlayerScore(user, 1);
+        rewardText = " • +1 نقطة فردية";
+      }
 
       const banner = document.getElementById("winnerBanner");
-      document.getElementById("winnerTitle").textContent = `إجابة صحيحة: ${user}`;
+      document.getElementById("winnerTitle").textContent = `إجابة صحيحة: ${user}${rewardText}`;
       document.getElementById("winnerSub").textContent = `كتب «${text}» — الجواب الرسمي: ${current.answer}`;
       banner.classList.add("show");
 
@@ -639,7 +765,8 @@
     function simulateKickMessage() {
       const user = document.getElementById("testUserInput").value.trim() || "متابع_كيك";
       const text = document.getElementById("testMsgInput").value.trim();
-      handleIncomingChat(user, text);
+      const team = document.getElementById("testTeamInput").value;
+      handleIncomingChat(user, text, team);
     }
 
     function toggleWebSocket() {
@@ -695,12 +822,11 @@
           badge.textContent = "شات Kick: غير متصل";
           badge.classList.remove("kick-on");
         };
-      } catch (e) {
+      } catch (_) {
         alert("تعذر فتح الاتصال — تأكد من صيغة الرابط.");
       }
     }
 
-    /* دعم postMessage للتكامل من نوافذ/أدوات أخرى */
     window.addEventListener("message", (event) => {
       const data = event.data;
       if (!data || typeof data !== "object") return;
@@ -922,6 +1048,7 @@
       idx = 0;
       scoreA = 0;
       scoreB = 0;
+      players = {};
       persistRiddles();
       resetRound();
     }
@@ -929,6 +1056,28 @@
     function render() {
       const current = riddles[idx] || riddles[0];
       if (!current) return;
+
+      document.getElementById("modeSoloBtn").classList.toggle("active", gameMode === "solo");
+      document.getElementById("modeTeamsBtn").classList.toggle("active", gameMode === "teams");
+      document.getElementById("modeBadge").textContent = gameMode === "teams" ? "النمط: فريقين" : "النمط: فردي";
+
+      document.getElementById("soloBoard").style.display = gameMode === "solo" ? "block" : "none";
+      document.getElementById("soloActionBtn").style.display = gameMode === "solo" ? "block" : "none";
+      document.getElementById("teamsBoard").style.display = gameMode === "teams" ? "grid" : "none";
+      document.getElementById("teamActions").style.display = gameMode === "teams" ? "grid" : "none";
+
+      const soloList = document.getElementById("soloList");
+      const sorted = Object.entries(players).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      if (!sorted.length) {
+        soloList.innerHTML = `<div class="solo-item" style="color:var(--text-muted);">لا توجد نقاط فردية بعد</div>`;
+      } else {
+        soloList.innerHTML = sorted.map(([name, pts], i) => `
+          <div class="solo-item">
+            <span><span class="solo-rank">#${i + 1}</span>${name}</span>
+            <span class="solo-pts">${pts}</span>
+          </div>
+        `).join("");
+      }
 
       document.getElementById("timerBox").textContent = sec;
       document.getElementById("riddleMeta").textContent = `فزورة ${idx + 1} من ${riddles.length}`;
