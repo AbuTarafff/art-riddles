@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فوازير ART</title>
+  <style>
+    :root {
+      --bg-main: #0e0e13;
+      --bg-card: #181822;
+      --bg-panel: #13131b;
+      --text-main: #f5f5f7;
+      --text-muted: #a8a8b8;
+      --accent-gold: #f5c542;
+      --team-a: #38bdf8;
+      --team-b: #f97316;
+      --ok: #22c55e;
+      --warn: #ff3b5c;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1d1c2b, var(--bg-main) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1060px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 22px;
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .brand img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--accent-gold);
+      background: #0b0b0f;
+    }
+
+    h1 { margin: 0; font-size: 1.45rem; color: var(--accent-gold); }
+    .sub { margin: 3px 0 0; color: var(--text-muted); font-size: 0.92rem; }
+
+    .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    #timerBox {
+      min-width: 72px;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: #101018;
+      border: 1px solid rgba(245, 197, 66, 0.5);
+      color: var(--accent-gold);
+    }
+
+    #timerBox.danger {
+      color: #fff;
+      background: rgba(255, 59, 92, 0.25);
+      border-color: var(--warn);
+      animation: pulse 0.6s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.05); }
+    }
+
+    .card {
+      margin-top: 16px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge.gold {
+      color: var(--accent-gold);
+      border-color: rgba(245, 197, 66, 0.45);
+      background: rgba(245, 197, 66, 0.1);
+      font-weight: 700;
+    }
+
+    .riddle-title { margin: 4px 0 8px; font-size: 1.55rem; }
+    .riddle-question {
+      margin: 0 0 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--bg-panel);
+      border: 1px solid rgba(245, 197, 66, 0.25);
+      font-size: 1.15rem;
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .hints-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hint {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px dashed rgba(245, 197, 66, 0.35);
+      color: var(--text-muted);
+      min-height: 76px;
+      line-height: 1.55;
+      cursor: pointer;
+    }
+    .hint.revealed { border-style: solid; color: var(--text-main); }
+    .hint-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 2px solid var(--ok);
+    }
+    .answer-box.show { display: block; }
+    .answer-label { font-size: 0.85rem; color: var(--ok); font-weight: 800; margin-bottom: 4px; }
+    .answer-text { font-size: 1.25rem; font-weight: 900; color: var(--text-main); }
+    .answer-note { margin-top: 6px; color: var(--text-muted); font-size: 0.95rem; }
+
+    .scores-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score-card {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+    .score-card.a { border-color: rgba(56, 189, 248, 0.45); color: var(--team-a); }
+    .score-card.b { border-color: rgba(249, 115, 22, 0.45); color: var(--team-b); }
+    .score-num { font-size: 1.5rem; }
+
+    .picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .picker select {
+      flex: 1 1 220px;
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-family: inherit;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .span-2 { grid-column: 1 / -1; }
+
+    button {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+      background: #232332;
+    }
+    button:hover { filter: brightness(1.08); }
+    .btn-gold { background: var(--accent-gold); color: #1b1400; border: none; }
+    .btn-ok { background: var(--ok); color: #06210f; border: none; }
+    .btn-warn { background: var(--warn); color: #fff; border: none; }
+    .btn-a { background: var(--team-a); color: #071926; border: none; }
+    .btn-b { background: var(--team-b); color: #240d02; border: none; }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+
+    body.obs-mode #controlPanel,
+    body.obs-mode .obs-hide { display: none !important; }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      place-items: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal {
+      width: min(700px, 96vw);
+      background: var(--bg-card);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow: auto;
+    }
+    .field { display: grid; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.9rem; color: var(--text-muted); }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="art-logo.png.JPG" alt="ART" onerror="this.style.display='none'" />
+        <div>
+          <h1>فوازير ART</h1>
+          <p class="sub">سرعة بديهة... وتحدي شات</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <div id="timerBox">30</div>
+        <button class="btn-gold obs-hide" id="obsBtn" onclick="toggleObsMode()">وضع OBS</button>
+        <button class="btn-ghost obs-hide" onclick="togglePanel()">إخفاء / إظهار التحكم</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="meta-row">
+        <span class="badge" id="riddleMeta">فزورة 1</span>
+        <span class="badge gold" id="riddleCat">منوع</span>
+        <span class="badge" id="hintCount">التلميحات: 0/3</span>
+      </div>
+
+      <h2 class="riddle-title" id="riddleTitle"></h2>
+      <div class="riddle-question" id="riddleQuestion"></div>
+
+      <div class="hints-grid" id="hintsGrid"></div>
+
+      <div class="answer-box" id="answerBox">
+        <div class="answer-label">الجواب الرسمي من ART</div>
+        <div class="answer-text" id="answerText"></div>
+        <div class="answer-note" id="answerNote"></div>
+      </div>
+    </section>
+
+    <section class="card" id="controlPanel">
+      <div class="picker">
+        <select id="riddleSelect" onchange="goToRiddle(this.value)"></select>
+        <button onclick="openEditModal()">تعديل</button>
+        <button onclick="duplicateRiddle()">تكرار</button>
+        <button class="btn-warn" onclick="deleteRiddle()">حذف</button>
+      </div>
+
+      <div class="scores-grid">
+        <div class="score-card a">
+          <span>فريق أ</span>
+          <span class="score-num" id="scoreA">0</span>
+        </div>
+        <div class="score-card b">
+          <span>فريق ب</span>
+          <span class="score-num" id="scoreB">0</span>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <button class="btn-a" onclick="addScore('a', 1)">+1 فريق أ</button>
+        <button class="btn-b" onclick="addScore('b', 1)">+1 فريق ب</button>
+
+        <button onclick="revealNextHint()">كشف تلميح</button>
+        <button class="btn-ok" onclick="toggleAnswer()">كشف / إخفاء الجواب</button>
+
+        <button id="timerBtn" onclick="toggleTimer()">بدء العدّاد (30ث)</button>
+        <button onclick="resetRound()">تصفير الجولة</button>
+
+        <button class="btn-gold span-2" onclick="nextRiddle()">الفزورة التالية</button>
+
+        <button onclick="openNewModal()">إضافة فزورة / JSON</button>
+        <button onclick="exportJson()">تصدير JSON</button>
+        <button class="span-2" onclick="restoreDefaults()">استعادة الفوازير الافتراضية</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3 id="modalTitle">إضافة فزورة جديدة</h3>
+      <div class="field">
+        <label>العنوان</label>
+        <input id="fTitle" type="text" placeholder="مثال: لغز الساعة المقلوبة" />
+      </div>
+      <div class="field">
+        <label>التصنيف</label>
+        <select id="fCategory">
+          <option value="ذكاء ومنطق">ذكاء ومنطق</option>
+          <option value="لغة وأدب">لغة وأدب</option>
+          <option value="أرقام وحساب">أرقام وحساب</option>
+          <option value="مواقف وثقافة">مواقف وثقافة</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>نص الفزورة</label>
+        <textarea id="fQuestion" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label>التلميح الأول</label>
+        <input id="fHint1" type="text" />
+      </div>
+      <div class="field">
+        <label>التلميح الثاني</label>
+        <input id="fHint2" type="text" />
+      </div>
+      <div class="field">
+        <label>التلميح الثالث</label>
+        <input id="fHint3" type="text" />
+      </div>
+      <div class="field">
+        <label>الجواب</label>
+        <input id="fAnswer" type="text" />
+      </div>
+      <div class="field">
+        <label>شرح سريع (اختياري)</label>
+        <input id="fNote" type="text" />
+      </div>
+      <div class="field">
+        <label>JSON الفوازير</label>
+        <textarea id="fJson" rows="5"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-gold" onclick="saveRiddleForm()">حفظ</button>
+        <button onclick="applyJson()">تطبيق JSON</button>
+        <button class="btn-ghost" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RIDDLES_KEY = "art_riddles_cases_v1";
+    const SESSION_KEY = "art_riddles_session_v1";
+
+    const DEFAULT_RIDDLES = [
+      {
+        title: "الضيف الذي لا يُدعى",
+        category: "ذكاء ومنطق",
+        question: "كلما زاد عددنا قلّ وزننا، وإذا ظهرنا في غرفة مظلمة لم نحتاج إلى باب. من نحن؟",
+        hints: [
+          "لا نحتاج إلى أكل أو شرب.",
+          "نختفي تماماً عند اشتداد الضوء.",
+          "ترافقك في كل خطوة حتى في الظلام."
+        ],
+        answer: "الظلال (الظل)",
+        note: "كلما زادت مصادر الضوء وتعددت تداخل الظلال، أو الفكرة المجازية في اللغز."
+      },
+      {
+        title: "الكلمة المقلوبة",
+        category: "لغة وأدب",
+        question: "ما الكلمة العربية التي تُقرأ من اليمين إلى اليسار ومن اليسار إلى اليمين بنفس الشكل والمعنى؟",
+        hints: [
+          "تتكون من ثلاثة أحرف.",
+          "مرتبطة بالماء أو السفر.",
+          "تسمعها كثيراً في الرحلات البحرية."
+        ],
+        answer: "توت / توت (أو: خوخ / نوون في بعض الاستخدامات — الأشهر: توت)",
+        note: "من ألعاب التناظر اللفظي السريعة في الشات."
+      },
+      {
+        title: "قسّمها بالعدل",
+        category: "أرقام وحساب",
+        question: "معك 30 وأردت أن تقسمها على نصف، ثم تضيف 10. كم الناتج النهائي؟",
+        hints: [
+          "انتبه لصياغة السؤال وليس للقاعدة المعتادة.",
+          "نصف 30 يساوي 15.",
+          "اجمع 15 مع 10."
+        ],
+        answer: "25",
+        note: "فخ كلاسيكي يحب يغلط فيه الشات."
+      },
+      {
+        title: "الباب بلا قفل",
+        category: "مواقف وثقافة",
+        question: "له أسنان ولا يعض، وله رأس ولا يفكر، ويفتح ما لا تفتحه اليد أحياناً. ما هو؟",
+        hints: [
+          "يُستخدم يومياً في البيت.",
+          "معدني غالباً.",
+          "يدخل في الثقب ثم يلف."
+        ],
+        answer: "المفتاح",
+        note: "من الفوازير السريعة لفتح جو البث."
+      }
+    ];
+
+    function loadRiddles() {
+      try {
+        const raw = localStorage.getItem(RIDDLES_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      } catch (_) {}
+      return structuredClone(DEFAULT_RIDDLES);
+    }
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    let riddles = loadRiddles();
+    const saved = loadSession();
+
+    let idx = saved?.idx ?? 0;
+    let scoreA = saved?.scoreA ?? 0;
+    let scoreB = saved?.scoreB ?? 0;
+    let revealedHints = saved?.revealedHints ?? 0;
+    let answerShown = Boolean(saved?.answerShown);
+    let sec = saved?.sec ?? 30;
+    let editIdx = null;
+    let timerId = null;
+
+    function persistRiddles() {
+      localStorage.setItem(RIDDLES_KEY, JSON.stringify(riddles));
+    }
+
+    function persistSession() {
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        idx, scoreA, scoreB, revealedHints, answerShown, sec
+      }));
+    }
+
+    function playTone(f1, f2, dur = 0.22, type = "triangle", vol = 0.25) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(f1, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + dur);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur + 0.03);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur + 0.05);
+      } catch (_) {}
+    }
+
+    function addScore(team, pts) {
+      if (team === "a") scoreA += pts;
+      if (team === "b") scoreB += pts;
+      playTone(520, 740, 0.14, "sine", 0.2);
+      persistSession();
+      render();
+    }
+
+    function revealHint(i) {
+      if (i + 1 > revealedHints) {
+        revealedHints = i + 1;
+        playTone(380, 540, 0.14, "triangle", 0.18);
+        persistSession();
+        render();
+      }
+    }
+
+    function revealNextHint() {
+      const current = riddles[idx];
+      if (!current) return;
+      if (revealedHints < current.hints.length) {
+        revealedHints++;
+        playTone(380, 540, 0.14, "triangle", 0.18);
+        persistSession();
+        render();
+      }
+    }
+
+    function toggleAnswer() {
+      answerShown = !answerShown;
+      playTone(answerShown ? 260 : 400, answerShown ? 620 : 240, 0.25, "triangle", 0.28);
+      persistSession();
+      render();
+    }
+
+    function stopTimer() {
+      clearInterval(timerId);
+      timerId = null;
+      document.getElementById("timerBtn").textContent = "بدء العدّاد (30ث)";
+      document.getElementById("timerBox").classList.remove("danger");
+    }
+
+    function toggleTimer() {
+      if (timerId) return stopTimer();
+      if (sec <= 0) sec = 30;
+      document.getElementById("timerBtn").textContent = "إيقاف العدّاد";
+      timerId = setInterval(() => {
+        sec--;
+        const box = document.getElementById("timerBox");
+        box.textContent = sec;
+        if (sec <= 5 && sec > 0) {
+          box.classList.add("danger");
+          playTone(820, 620, 0.08, "square", 0.08);
+        }
+        persistSession();
+        if (sec <= 0) {
+          stopTimer();
+          playTone(220, 90, 0.35, "sawtooth", 0.2);
+          answerShown = true;
+          persistSession();
+          render();
+        }
+      }, 1000);
+    }
+
+    function resetRound() {
+      stopTimer();
+      sec = 30;
+      revealedHints = 0;
+      answerShown = false;
+      document.getElementById("timerBox").textContent = sec;
+      persistSession();
+      render();
+    }
+
+    function nextRiddle() {
+      if (!riddles.length) return;
+      idx = (idx + 1) % riddles.length;
+      resetRound();
+    }
+
+    function goToRiddle(val) {
+      const n = parseInt(val, 10);
+      if (isNaN(n) || n < 0 || n >= riddles.length) return;
+      idx = n;
+      resetRound();
+    }
+
+    function duplicateRiddle() {
+      const current = riddles[idx];
+      if (!current) return;
+      const copy = structuredClone(current);
+      copy.title = `${current.title} (نسخة)`;
+      riddles.splice(idx + 1, 0, copy);
+      idx++;
+      persistRiddles();
+      resetRound();
+    }
+
+    function deleteRiddle() {
+      if (riddles.length <= 1) {
+        alert("لازم تبقى فزورة واحدة على الأقل.");
+        return;
+      }
+      if (!confirm(`تحذف "${riddles[idx].title}"؟`)) return;
+      riddles.splice(idx, 1);
+      if (idx >= riddles.length) idx = riddles.length - 1;
+      persistRiddles();
+      resetRound();
+    }
+
+    function togglePanel() {
+      const panel = document.getElementById("controlPanel");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    }
+
+    function toggleObsMode() {
+      document.body.classList.toggle("obs-mode");
+      document.getElementById("obsBtn").textContent =
+        document.body.classList.contains("obs-mode") ? "خروج من OBS" : "وضع OBS";
+    }
+
+    function openNewModal() {
+      editIdx = null;
+      document.getElementById("modalTitle").textContent = "إضافة فزورة جديدة";
+      fTitle.value = fQuestion.value = fHint1.value = fHint2.value = fHint3.value = fAnswer.value = fNote.value = "";
+      fCategory.value = "ذكاء ومنطق";
+      fJson.value = JSON.stringify(riddles, null, 2);
+      document.getElementById("modalBackdrop").style.display = "grid";
+    }
+
+    function openEditModal() {
+      const r = riddles[idx];
+      if (!r) return;
+      editIdx = idx;
+      document.getElementById("modalTitle").textContent = `تعديل: ${r.title}`;
+      fTitle.value = r.title || "";
+      fCategory.value = r.category || "ذكاء ومنطق";
+      fQuestion.value = r.question || "";
+      fHint1.value = r.hints?.[0] || "";
+      fHint2.value = r.hints?.[1] || "";
+      fHint3.value = r.hints?.[2] || "";
+      fAnswer.value = r.answer || "";
+      fNote.value = r.note || "";
+      fJson.value = JSON.stringify(riddles, null, 2);
+      document.getElementById("modalBackdrop").style.display = "grid";
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").style.display = "none";
+      editIdx = null;
+    }
+
+    function saveRiddleForm() {
+      const title = fTitle.value.trim();
+      const question = fQuestion.value.trim();
+      const answer = fAnswer.value.trim();
+      if (!title || !question || !answer) return;
+
+      const obj = {
+        title,
+        category: fCategory.value,
+        question,
+        hints: [
+          fHint1.value.trim() || "تلميح أول",
+          fHint2.value.trim() || "تلميح ثاني",
+          fHint3.value.trim() || "تلميح ثالث"
+        ],
+        answer,
+        note: fNote.value.trim()
+      };
+
+      if (editIdx !== null) {
+        riddles[editIdx] = obj;
+        idx = editIdx;
+      } else {
+        riddles.push(obj);
+        idx = riddles.length - 1;
+      }
+      persistRiddles();
+      closeModal();
+      resetRound();
+    }
+
+    function applyJson() {
+      try {
+        const parsed = JSON.parse(fJson.value);
+        if (!Array.isArray(parsed) || !parsed.length) throw new Error();
+        riddles = parsed;
+        idx = 0;
+        persistRiddles();
+        closeModal();
+        resetRound();
+      } catch (_) {
+        alert("صيغة JSON غير صحيحة");
+      }
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(riddles, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "art-riddles.json";
+      a.click();
+    }
+
+    function restoreDefaults() {
+      riddles = structuredClone(DEFAULT_RIDDLES);
+      idx = 0;
+      scoreA = 0;
+      scoreB = 0;
+      persistRiddles();
+      resetRound();
+    }
+
+    function render() {
+      const current = riddles[idx] || riddles[0];
+      if (!current) return;
+
+      document.getElementById("timerBox").textContent = sec;
+      document.getElementById("riddleMeta").textContent = `فزورة ${idx + 1} من ${riddles.length}`;
+      document.getElementById("riddleCat").textContent = current.category || "منوع";
+      document.getElementById("hintCount").textContent = `التلميحات: ${revealedHints}/${current.hints.length}`;
+      document.getElementById("riddleTitle").textContent = current.title;
+      document.getElementById("riddleQuestion").textContent = current.question;
+
+      const grid = document.getElementById("hintsGrid");
+      grid.innerHTML = "";
+      current.hints.forEach((h, i) => {
+        const shown = i < revealedHints;
+        const el = document.createElement("div");
+        el.className = `hint ${shown ? "revealed" : ""}`;
+        el.onclick = () => revealHint(i);
+        el.innerHTML = `
+          <div class="hint-tag">${shown ? `تلميح #${i + 1}` : `تلميح مخفي #${i + 1}`}</div>
+          <div>${shown ? h : "اضغط لكشف التلميح"}</div>
+        `;
+        grid.appendChild(el);
+      });
+
+      const ansBox = document.getElementById("answerBox");
+      ansBox.classList.toggle("show", answerShown);
+      document.getElementById("answerText").textContent = current.answer;
+      const noteEl = document.getElementById("answerNote");
+      noteEl.textContent = current.note || "";
+      noteEl.style.display = current.note ? "block" : "none";
+
+      document.getElementById("scoreA").textContent = scoreA;
+      document.getElementById("scoreB").textContent = scoreB;
+
+      const sel = document.getElementById("riddleSelect");
+      sel.innerHTML = "";
+      riddles.forEach((r, i) => {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${i + 1}. ${r.title}`;
+        if (i === idx) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
